@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aroma Café: menú y reservas para consumo en el local. Prototipo académico.">
+  <title>Menú | Aroma Café</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <!-- Acceso rápido al contenido principal -->
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+
+  <!-- Encabezado y menú de navegación -->
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a href="index.html" class="marca"><img src="img/logo.svg" alt="" width="42" height="42"> Aroma Café</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html" aria-current="page">Menú</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- Contenido principal -->
+  <main id="contenido" tabindex="-1">
+
+    <!-- Presentación del menú -->
+    <section class="cab-pagina">
+      <div class="contenedor">
+        <p class="etiqueta">NUESTROS PRODUCTOS</p>
+        <h1>Algo rico para cada momento.</h1>
+        <p>Explora el menú y elige tus favoritos. Puedes solicitarlos anticipadamente al reservar una mesa.</p>
+      </div>
+    </section>
+    <div class="contenedor seccion menu-cuerpo">
+      <!-- Navegación por categorías -->
+      <nav class="categorias" aria-label="Categorías del menú">
+        <ul>
+          <li><a href="#bebidas">Bebidas</a></li>
+          <li><a href="#postres">Postres</a></li>
+          <li><a href="#salados">Salados</a></li>
+        </ul>
+      </nav>
+      <div class="menu-principal">
+
+        <!-- Catálogo de bebidas -->
+        <section id="bebidas" class="grupo-menu">
+          <h2>Bebidas</h2>
+          <div class="catalogo">
+            <article class="producto">
+              <img src="img/cafe.svg" alt="Ilustración de una taza de café" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Bebidas</p>
+                <h3>Capuchino</h3>
+                <p>Café con leche y espuma suave.</p>
+                <div class="producto-pie">
+                  <strong>$2,50</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Capuchino</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="producto">
+              <img src="img/jugo.jpg" alt="Vaso de jugo de naranja" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Bebidas</p>
+                <h3>Jugo de naranja</h3>
+                <p>Una bebida frutal y refrescante.</p>
+                <div class="producto-pie">
+                  <strong>$2,00</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Jugo de naranja</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Catálogo de postres -->
+        <section id="postres" class="grupo-menu">
+          <h2>Postres</h2>
+          <div class="catalogo">
+            <article class="producto">
+              <img src="img/brownies.jpg" alt="Brownies de chocolate apilados" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Postres</p>
+                <h3>Brownie de chocolate</h3>
+                <p>Chocolate intenso y textura suave.</p>
+                <div class="producto-pie">
+                  <strong>$2,25</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Brownie de chocolate</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="producto">
+              <img src="img/donas.jpg" alt="Donas decoradas con chocolate" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Postres</p>
+                <h3>Dona decorada</h3>
+                <p>Dona dulce con cobertura.</p>
+                <div class="producto-pie">
+                  <strong>$1,75</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Dona decorada</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Catálogo de salados -->
+        <section id="salados" class="grupo-menu">
+          <h2>Salados</h2>
+          <div class="catalogo">
+            <article class="producto">
+              <img src="img/tostada.jpg" alt="Tostada con huevo frito" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Salados</p>
+                <h3>Tostada con huevo</h3>
+                <p>Tostada crujiente con huevo.</p>
+                <div class="producto-pie">
+                  <strong>$3,50</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Tostada con huevo</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="producto">
+              <img src="img/empanadas.jpg" alt="Empanadas servidas en un plato" width="600" height="400" loading="lazy">
+              <div class="producto-info">
+                <p class="categoria">Salados</p>
+                <h3>Empanadas</h3>
+                <p>Porción de empanadas doradas.</p>
+                <div class="producto-pie">
+                  <strong>$2,75</strong>
+                  <a href="reservas.html" class="enlace">Elegir en reserva <span class="solo-lector">: Empanadas</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Información para reservar -->
+      <aside class="tarjeta lateral">
+        <p class="etiqueta">PLANEA TU VISITA</p>
+        <h2>¿Ya elegiste?</h2>
+        <p>En la reserva podrás indicar las cantidades de tus productos favoritos. También puedes pedir directamente al llegar.</p>
+        <a href="reservas.html" class="boton">Ir a reservas</a>
+        <p class="nota">Precios de ejemplo. El pedido no se registra en esta versión.</p>
+      </aside>
+    </div>
+  </main>
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor pie-compacto">
+      <a href="index.html" class="pie-marca"><img src="img/logo.svg" alt="" width="26" height="26"> Aroma Café</a>
+      <nav aria-label="Enlaces del pie de página">
+        <ul>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="reservas.html#ayuda">Ayuda</a></li>
+          <li><a href="index.html#atencion">Atención sin celular</a></li>
+          <li><a href="#contenido">Volver al contenido</a></li>
+        </ul>
+      </nav>
+      <span class="pie-horario">Lun. a sáb. · 09:00–18:00</span>
+      <span class="pie-credito">© 2026 · UTEQ · Prototipo académico</span>
+    </div>
+  </footer>
+
+</body>
+</html>
