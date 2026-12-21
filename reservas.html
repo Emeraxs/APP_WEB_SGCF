@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aroma Café: menú y reservas para consumo en el local. Prototipo académico.">
+  <title>Reservas | Aroma Café</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <!-- Acceso rápido al contenido principal -->
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+
+  <!-- Encabezado y menú de navegación -->
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a href="index.html" class="marca"><img src="img/logo.svg" alt="" width="42" height="42"> Aroma Café</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="reservas.html" aria-current="page">Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- Contenido principal -->
+  <main id="contenido" tabindex="-1">
+
+    <!-- Presentación de las reservas -->
+    <section class="cab-pagina">
+      <div class="contenedor">
+        <p class="etiqueta">TU PRÓXIMA VISITA</p>
+        <h1>Reserva tu mesa.</h1>
+        <p>Completa tus datos en tres pasos. El pedido anticipado es opcional.</p>
+      </div>
+    </section>
+    <div class="contenedor seccion reserva-grid">
+      <section class="reserva" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Solicitud de reserva</h2>
+        <p class="nota">Completa cada paso. Puedes regresar sin perder los datos mientras permanezcas en esta página.</p>
+        <!-- Los enlaces internos activan el paso correspondiente con :target. -->
+        <p id="pedido" class="paso" tabindex="-1">Paso 2 de 3</p>
+        <p id="datos" class="paso" tabindex="-1">Paso 3 de 3</p>
+        <p id="demostracion" class="paso" tabindex="-1">Demostración finalizada</p>
+        <p id="visita" class="paso" tabindex="-1">Paso 1 de 3</p>
+        <!-- Indicador de las tres fases -->
+        <ol class="ruta" aria-label="Etapas del formulario">
+          <li><span>1</span> Tu visita</li>
+          <li><span>2</span> Tu pedido</li>
+          <li><span>3</span> Tus datos</li>
+        </ol>
+        <!-- Los enlaces cambian la fase sin recargar. El formulario no envía datos personales. -->
+        <form action="reservas.html#demostracion" method="get" class="form-reserva">
+
+          <!-- Fase 1: datos de la visita -->
+          <fieldset id="campos-visita" class="fase fase-visita" aria-labelledby="titulo-visita">
+            <legend class="solo-lector">Datos de tu visita</legend>
+            <h3 id="titulo-visita" class="fase-titulo"><span class="numero">1</span> <span>Tu visita <small>Fecha, hora y personas</small></span></h3>
+            <div class="fase-contenido">
+              <div class="campos-dos">
+                <div class="campo">
+                  <label for="fecha">Fecha de visita</label>
+                  <input id="fecha" type="date" required>
+                </div>
+                <div class="campo">
+                  <label for="hora">Hora de llegada</label>
+                  <select id="hora" required>
+                    <option value="">Elige una hora</option>
+                    <option>9:00</option>
+                    <option>9:30</option>
+                    <option>10:00</option>
+                    <option>10:30</option>
+                    <option>11:00</option>
+                    <option>11:30</option>
+                    <option>12:00</option>
+                    <option>12:30</option>
+                    <option>13:00</option>
+                    <option>13:30</option>
+                    <option>14:00</option>
+                    <option>14:30</option>
+                    <option>15:00</option>
+                    <option>15:30</option>
+                    <option>16:00</option>
+                    <option>16:30</option>
+                    <option>17:00</option>
+                    <option>17:30</option>
+                  </select>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="personas">Número de personas</label>
+                <select id="personas" required>
+                  <option value="">Elige la cantidad</option>
+                  <option>1 persona</option>
+                  <option>2 personas</option>
+                  <option>3 personas</option>
+                  <option>4 personas</option>
+                  <option>5 personas</option>
+                  <option>6 personas</option>
+                </select>
+              </div>
+            </div>
+            <div class="fase-acciones">
+              <p class="nota aviso-visita">Completa los tres campos para continuar.</p>
+              <button type="button" class="boton boton-espera" disabled>Continuar</button>
+              <a href="#pedido" class="boton avanzar-visita">Continuar →</a>
+            </div>
+          </fieldset>
+
+          <!-- Fase 2: pedido anticipado opcional -->
+          <fieldset id="campos-pedido" class="fase fase-pedido" aria-labelledby="titulo-pedido">
+            <legend class="solo-lector">Cantidades de productos</legend>
+            <h3 id="titulo-pedido" class="fase-titulo"><span class="numero">2</span> <span>Tu pedido <small>Opcional</small></span></h3>
+            <div class="fase-contenido">
+              <p class="nota">Elige las cantidades que deseas consumir. Déjalas en cero si prefieres pedir al llegar.</p>
+              <div class="cantidades">
+                <div class="cantidad">
+                  <div>
+                    <strong>Capuchino</strong>
+                    <span>$2,50 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-1">Cantidad <span class="solo-lector">de Capuchino</span></label>
+                    <input id="cantidad-1" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+                <div class="cantidad">
+                  <div>
+                    <strong>Jugo de naranja</strong>
+                    <span>$2,00 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-2">Cantidad <span class="solo-lector">de Jugo de naranja</span></label>
+                    <input id="cantidad-2" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+                <div class="cantidad">
+                  <div>
+                    <strong>Brownie de chocolate</strong>
+                    <span>$2,25 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-3">Cantidad <span class="solo-lector">de Brownie de chocolate</span></label>
+                    <input id="cantidad-3" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+                <div class="cantidad">
+                  <div>
+                    <strong>Dona decorada</strong>
+                    <span>$1,75 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-4">Cantidad <span class="solo-lector">de Dona decorada</span></label>
+                    <input id="cantidad-4" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+                <div class="cantidad">
+                  <div>
+                    <strong>Tostada con huevo</strong>
+                    <span>$3,50 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-5">Cantidad <span class="solo-lector">de Tostada con huevo</span></label>
+                    <input id="cantidad-5" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+                <div class="cantidad">
+                  <div>
+                    <strong>Empanadas</strong>
+                    <span>$2,75 por unidad</span>
+                  </div>
+                  <div>
+                    <label for="cantidad-6">Cantidad <span class="solo-lector">de Empanadas</span></label>
+                    <input id="cantidad-6" type="number" value="0" min="0" max="10" step="1" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fase-acciones">
+              <a href="#visita" class="boton boton-borde">← Anterior</a>
+              <p class="nota aviso-pedido">Indica cantidades enteras entre 0 y 10.</p>
+              <button type="button" class="boton boton-espera-pedido" disabled>Continuar</button>
+              <a href="#datos" class="boton avanzar-pedido">Continuar →</a>
+            </div>
+          </fieldset>
+
+          <!-- Fase 3: datos de contacto -->
+          <section class="fase fase-datos" aria-labelledby="titulo-datos">
+            <h3 id="titulo-datos" class="fase-titulo"><span class="numero">3</span> <span>Tus datos <small>Contacto y observaciones</small></span></h3>
+            <div class="fase-contenido">
+              <div class="campo">
+                <label for="nombre">Nombre completo (obligatorio)</label>
+                <input id="nombre" minlength="3" maxlength="80" placeholder="Ej. María Pérez" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label for="telefono">Teléfono (obligatorio)</label>
+                <input id="telefono" type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="09XXXXXXXX" autocomplete="tel" aria-describedby="ayuda-tel" required>
+                <small id="ayuda-tel">Escribe 10 dígitos sin espacios.</small>
+              </div>
+              <div class="campo">
+                <label for="observaciones">Observaciones (opcional)</label>
+                <textarea id="observaciones" rows="3" maxlength="200" placeholder="Ej. Preferimos una mesa tranquila"></textarea>
+              </div>
+            </div>
+            <div class="fase-acciones">
+              <a href="#pedido" class="boton boton-borde">← Anterior</a>
+              <button type="submit" class="boton comprobar-reserva">Comprobar datos</button>
+              <a href="#visita" class="boton revisar-visita">Completar tu visita</a>
+              <a href="#pedido" class="boton revisar-pedido">Revisar cantidades</a>
+            </div>
+            <p class="nota nota-final">Demostración: no se envía ni guarda información personal.</p>
+          </section>
+        </form>
+
+        <!-- Resultado de la demostración -->
+        <div class="resultado">
+          <h3>Fin de la demostración</h3>
+          <p>Demostración: no se ha registrado ninguna reserva real.</p>
+          <a href="reservas.html" class="boton">Nueva demostración</a>
+        </div>
+      </section>
+
+      <!-- Información de ayuda -->
+      <aside class="tarjeta lateral" aria-labelledby="titulo-ayuda">
+        <p class="etiqueta">ANTES DE RESERVAR</p>
+        <h2 id="titulo-ayuda">Información útil</h2>
+        <dl>
+          <dt>Modalidad</dt>
+          <dd>Consumo en la cafetería.</dd>
+          <dt>Pedido anticipado</dt>
+          <dd>No es obligatorio.</dd>
+          <dt>Pago</dt>
+          <dd>En el establecimiento (propuesto).</dd>
+        </dl>
+        <p class="nota">La disponibilidad y la confirmación se implementarán en una etapa posterior.</p>
+        <a href="#ayuda" class="enlace">Ver preguntas frecuentes</a>
+      </aside>
+    </div>
+    <!-- Preguntas frecuentes -->
+    <section id="ayuda" class="franja">
+      <div class="contenedor seccion">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+          <details>
+            <summary>¿Puedo venir sin reservar?</summary>
+            <p>Sí. El personal podrá asignarte una mesa si hay disponibilidad.</p>
+          </details>
+          <details>
+            <summary>¿Tengo que elegir productos antes de llegar?</summary>
+            <p>No. Puedes reservar solo una mesa y pedir cuando llegues.</p>
+          </details>
+          <details>
+            <summary>¿Se guarda mi reserva en esta versión?</summary>
+            <p>No. Es un prototipo académico de HTML y CSS, sin servidor ni base de datos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor pie-compacto">
+      <a href="index.html" class="pie-marca"><img src="img/logo.svg" alt="" width="26" height="26"> Aroma Café</a>
+      <nav aria-label="Enlaces del pie de página">
+        <ul>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="reservas.html#ayuda">Ayuda</a></li>
+          <li><a href="index.html#atencion">Atención sin celular</a></li>
+          <li><a href="#contenido">Volver al contenido</a></li>
+        </ul>
+      </nav>
+      <span class="pie-horario">Lun. a sáb. · 09:00–18:00</span>
+      <span class="pie-credito">© 2026 · UTEQ · Prototipo académico</span>
+    </div>
+  </footer>
+
+</body>
+</html>
