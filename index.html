@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aroma Café: menú y reservas para consumo en el local. Prototipo académico.">
+  <title>Inicio | Aroma Café</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+  <!-- Acceso rápido al contenido principal -->
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+
+  <!-- Encabezado y menú de navegación -->
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a href="index.html" class="marca"><img src="img/logo.svg" alt="" width="42" height="42"> Aroma Café</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- Contenido principal -->
+  <main id="contenido" tabindex="-1">
+
+    <!-- Presentación de la cafetería -->
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div class="hero-texto">
+          <p class="etiqueta">CAFETERÍA ARTESANAL</p>
+          <h1>Tu momento, <br> tu taza de café.</h1>
+          <p>Disfruta bebidas, postres y algo delicioso para compartir. Reserva tu mesa antes de visitarnos o ven directamente al local.</p>
+          <div class="acciones">
+            <a href="menu.html" class="boton">Explorar menú</a>
+            <a href="reservas.html" class="boton boton-borde">Reservar mesa</a>
+          </div>
+          <p class="nota">Sin entregas a domicilio. Disfruta aquí, a tu ritmo.</p>
+        </div>
+        <div class="hero-foto">
+          <img src="img/donas.jpg" alt="Donas artesanales con cobertura de chocolate" width="600" height="500">
+          <div class="foto-nota">
+            <strong>Un momento para ti</strong>
+            <span>Bebidas y algo dulce para compartir.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Productos destacados -->
+    <section class="contenedor seccion">
+      <div class="titulo-seccion">
+        <div>
+          <p class="etiqueta">PARA CADA ANTOJO</p>
+          <h2>Los favoritos de la casa</h2>
+        </div>
+        <a href="menu.html" class="enlace">Ver menú completo →</a>
+      </div>
+      <div class="catalogo">
+        <article class="producto">
+          <img src="img/cafe.svg" alt="Ilustración de una taza de café" width="600" height="400" loading="lazy">
+          <div class="producto-info">
+            <p class="categoria">Bebidas</p>
+            <h3>Capuchino</h3>
+            <p>Café con leche y espuma suave.</p>
+            <div class="producto-pie">
+              <strong>$2,50</strong>
+            </div>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="img/brownies.jpg" alt="Brownies de chocolate apilados" width="600" height="400" loading="lazy">
+          <div class="producto-info">
+            <p class="categoria">Postres</p>
+            <h3>Brownie de chocolate</h3>
+            <p>Chocolate intenso y textura suave.</p>
+            <div class="producto-pie">
+              <strong>$2,25</strong>
+            </div>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="img/tostada.jpg" alt="Tostada con huevo frito" width="600" height="400" loading="lazy">
+          <div class="producto-info">
+            <p class="categoria">Salados</p>
+            <h3>Tostada con huevo</h3>
+            <p>Tostada crujiente con huevo.</p>
+            <div class="producto-pie">
+              <strong>$3,50</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modalidades de atención -->
+    <section id="atencion" class="franja">
+      <div class="contenedor seccion">
+        <p class="etiqueta">TÚ ELIGES CÓMO VISITARNOS</p>
+        <h2>Una visita, tres formas de disfrutar</h2>
+        <div class="catalogo pasos-inicio">
+          <article class="tarjeta">
+            <span class="numero">1</span>
+            <h3>Reserva tu mesa</h3>
+            <p>Elige el día, la hora y cuántas personas te acompañan.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">2</span>
+            <h3>Anticipa tu pedido</h3>
+            <p>Si deseas, selecciona bebidas o alimentos para tu visita.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">3</span>
+            <h3>Ven directamente</h3>
+            <p>No necesitas celular ni reserva previa. Nuestro personal podrá atenderte según la disponibilidad de mesas.</p>
+          </article>
+        </div>
+        <div class="acciones">
+          <a href="reservas.html" class="boton">Planear mi visita</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="contenedor pie-compacto">
+      <a href="index.html" class="pie-marca"><img src="img/logo.svg" alt="" width="26" height="26"> Aroma Café</a>
+      <nav aria-label="Enlaces del pie de página">
+        <ul>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="reservas.html#ayuda">Ayuda</a></li>
+          <li><a href="index.html#atencion">Atención sin celular</a></li>
+          <li><a href="#contenido">Volver al contenido</a></li>
+        </ul>
+      </nav>
+      <span class="pie-horario">Lun. a sáb. · 09:00–18:00</span>
+      <span class="pie-credito">© 2026 · UTEQ · Prototipo académico</span>
+    </div>
+  </footer>
+
+</body>
+</html>
