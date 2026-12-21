@@ -1,0 +1,845 @@
+/* 1. ESTILOS GENERALES Y PALETA */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --oscuro: #38251C;
+    --marron: #79513B;
+    --caramelo: #C69C72;
+    --crema: #F5EBDD;
+    --blanco: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--oscuro);
+    background: var(--crema);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin: 0 0 14px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 2.6rem;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+a {
+    color: var(--marron);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid #79513B;
+    outline-offset: 4px;
+}
+
+.cabecera :focus-visible, .pie :focus-visible {
+    outline-color: #F5EBDD;
+}
+
+.contenedor {
+    width: 92%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.seccion {
+    padding: 44px 0;
+}
+
+.etiqueta {
+    color: var(--marron);
+    font-size: .78rem;
+    letter-spacing: .10em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.nota {
+    font-size: .9rem;
+    color: var(--marron);
+}
+
+.solo-lector, .saltar {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.saltar:focus {
+    clip-path: none;
+    width: auto;
+    height: auto;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background: white;
+    padding: 12px;
+}
+
+/* 2. ENCABEZADO, NAVEGACIÓN Y BOTONES */
+.cabecera {
+    background: var(--oscuro);
+    color: var(--blanco);
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 0;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.cabecera nav a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.cabecera nav a:hover, .cabecera nav a[aria-current="page"] {
+    border-bottom-color: var(--caramelo);
+}
+
+.cabecera nav a[aria-current="page"] {
+    font-weight: bold;
+}
+
+.boton {
+    display: inline-block;
+    padding: 12px 20px;
+    min-height: 46px;
+    border: 2px solid var(--marron);
+    border-radius: 8px;
+    background: var(--marron);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: var(--oscuro);
+    border-color: var(--oscuro);
+    color: white;
+}
+
+.boton-borde {
+    background: transparent;
+    color: var(--oscuro);
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0 12px;
+}
+
+.enlace {
+    font-weight: bold;
+    text-underline-offset: 3px;
+}
+
+/* 3. INICIO */
+.hero {
+    padding: 36px 0;
+}
+
+.hero-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+}
+
+.hero-texto > p:not(.etiqueta):not(.nota) {
+    font-size: 1.08rem;
+    max-width: 520px;
+}
+
+.hero-foto {
+    position: relative;
+}
+
+.hero-foto img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    object-position: center 50%;
+    border-radius: 18px;
+}
+
+.foto-nota {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: var(--oscuro);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.foto-nota span {
+    font-size: .88rem;
+}
+
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.franja {
+    background: #ead8c4;
+}
+
+/* 4. TARJETAS Y CATÁLOGO */
+.catalogo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.producto, .tarjeta {
+    background: white;
+    border: 1px solid #d8c1aa;
+    border-radius: 12px;
+}
+
+.producto {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.producto-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.categoria {
+    font-size: .78rem;
+    color: var(--marron);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.producto-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.producto-pie strong {
+    font-size: 1.25rem;
+}
+
+.producto-pie a {
+    font-size: .88rem;
+    padding: 7px 0;
+}
+
+.tarjeta {
+    padding: 22px;
+}
+
+.numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--oscuro);
+    background: var(--caramelo);
+    font-weight: bold;
+}
+
+.pasos-inicio .numero {
+    margin-bottom: 16px;
+}
+
+.cab-pagina {
+    background: #ead8c4;
+    padding: 38px 0 30px;
+}
+
+.cab-pagina p:last-child {
+    max-width: 660px;
+}
+
+.menu-cuerpo, .reserva-grid {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+}
+
+.menu-principal, .reserva {
+    min-width: 0;
+}
+
+.categorias {
+    margin-bottom: 0;
+}
+
+.categorias ul {
+    gap: 8px;
+}
+
+.categorias a {
+    display: block;
+    padding: 9px 17px;
+    border: 1px solid var(--marron);
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    background: white;
+}
+
+.categorias a:hover {
+    background: var(--marron);
+    color: white;
+}
+
+.grupo-menu {
+    margin-bottom: 32px;
+    scroll-margin-top: 15px;
+}
+
+.grupo-menu .catalogo {
+    grid-template-columns: 1fr;
+}
+
+.lateral .boton {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.lateral h2 {
+    font-size: 1.45rem;
+}
+
+/* 5. RESERVA POR FASES: HTML Y CSS */
+.ruta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+    margin: 18px 0;
+}
+
+.ruta li {
+    border-bottom: 4px solid #d8c1aa;
+    font-size: .85rem;
+    font-weight: bold;
+    padding: 8px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    color: var(--marron);
+}
+
+.ruta span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ead8c4;
+    color: var(--oscuro);
+    width: 25px;
+    height: 25px;
+}
+
+/* Los enlaces internos cambian de paso mediante :target.
+   ~ selecciona los elementos hermanos que vienen después del destino. */
+.paso {
+    display: none;
+    font-size: .85rem;
+    font-weight: bold;
+    color: var(--marron);
+}
+
+#visita, .paso:target {
+    display: block;
+}
+
+#pedido:target ~ #visita, #datos:target ~ #visita,
+#demostracion:target ~ #visita {
+    display: none;
+}
+
+.fase {
+    display: none;
+    background: white;
+    border: 1px solid #c9ad93;
+    border-radius: 10px;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.fase-visita {
+    display: block;
+}
+
+#pedido:target ~ .form-reserva .fase-visita,
+#datos:target ~ .form-reserva .fase-visita {
+    display: none;
+}
+
+#pedido:target ~ .form-reserva .fase-pedido,
+#datos:target ~ .form-reserva .fase-datos {
+    display: block;
+}
+
+/* La barra indica la fase actual. */
+.ruta li:first-child,
+#pedido:target ~ .ruta li:nth-child(2),
+#datos:target ~ .ruta li,
+#demostracion:target ~ .ruta li {
+    border-color: var(--marron);
+    color: var(--oscuro);
+}
+
+.ruta li:first-child span,
+#pedido:target ~ .ruta li:nth-child(2) span,
+#datos:target ~ .ruta li span,
+#demostracion:target ~ .ruta li span {
+    background: var(--marron);
+    color: white;
+}
+
+.fase-titulo {
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    background: #f9f3ea;
+    border-bottom: 1px solid #d8c1aa;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fase-titulo small {
+    display: block;
+    font-size: .84rem;
+    color: var(--marron);
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+.fase-contenido {
+    padding: 18px;
+}
+
+.campos-dos {
+    display: grid;
+    gap: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    font-weight: bold;
+    font-size: .95rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    min-height: 46px;
+    border: 1px solid var(--marron);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--oscuro);
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.campo small {
+    color: var(--marron);
+}
+
+.cantidades {
+    display: grid;
+    gap: 10px;
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #d8c1aa;
+    border-radius: 8px;
+}
+
+.cantidad div:first-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cantidad div:last-child {
+    width: 76px;
+    flex-shrink: 0;
+}
+
+.cantidad span:not(.solo-lector) {
+    font-size: .85rem;
+    color: var(--marron);
+}
+
+.cantidad label {
+    font-size: .8rem;
+}
+
+.cantidad input {
+    padding: 8px;
+}
+
+.fase-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 18px;
+    border-top: 1px solid #d8c1aa;
+}
+
+.fase-visita .fase-acciones {
+    justify-content: flex-end;
+}
+
+.aviso-visita {
+    margin: 0 auto 0 0;
+}
+
+.boton-espera, .boton-espera-pedido {
+    background: #ead8c4;
+    color: var(--oscuro);
+    border-color: #c9ad93;
+    cursor: not-allowed;
+}
+
+.boton-espera:hover {
+    background: #ead8c4;
+    color: var(--oscuro);
+    border-color: #c9ad93;
+}
+
+/* :valid e :invalid usan la validación nativa de los campos del fieldset. */
+.avanzar-visita, .avanzar-pedido, .revisar-visita, .revisar-pedido {
+    display: none;
+}
+
+#campos-visita:valid .avanzar-visita,
+#campos-pedido:valid .avanzar-pedido {
+    display: inline-block;
+}
+
+#campos-visita:valid .boton-espera,
+#campos-visita:valid .aviso-visita,
+#campos-pedido:valid .boton-espera-pedido,
+#campos-pedido:valid .aviso-pedido {
+    display: none;
+}
+
+/* Si se abre directamente el último paso, se puede volver al que falta. */
+#campos-visita:invalid ~ .fase-datos .comprobar-reserva,
+#campos-pedido:invalid ~ .fase-datos .comprobar-reserva {
+    display: none;
+}
+
+#campos-pedido:invalid ~ .fase-datos .revisar-pedido,
+#campos-visita:invalid ~ .fase-datos .revisar-visita {
+    display: inline-block;
+}
+
+.nota-final {
+    margin: 0 18px 14px;
+}
+
+.resultado {
+    display: none;
+    padding: 18px;
+    border: 1px solid var(--marron);
+    background: white;
+    border-radius: 8px;
+}
+
+#demostracion:target ~ .resultado {
+    display: block;
+}
+
+#demostracion:target ~ .form-reserva {
+    display: none;
+}
+
+dt {
+    font-weight: bold;
+}
+
+dd {
+    margin: 0 0 12px;
+}
+
+.faq {
+    display: grid;
+    gap: 10px;
+    max-width: 800px;
+}
+
+.faq details {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #c9ad93;
+    padding: 14px 18px;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq p {
+    margin: 12px 0 0;
+}
+
+/* 6. PIE DE PÁGINA COMPACTO */
+.pie {
+    background: var(--oscuro);
+    color: var(--crema);
+    padding: 12px 0;
+}
+
+.pie-compacto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    font-size: .82rem;
+}
+
+.pie a {
+    color: var(--crema);
+    text-underline-offset: 3px;
+    display: inline-block;
+    padding: 4px 0;
+}
+
+.pie .pie-marca {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .95rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pie nav ul {
+    gap: 4px 12px;
+}
+
+.pie-credito {
+    color: var(--crema);
+}
+
+/* 7. DISEÑO RESPONSIVO: CELULAR PRIMERO */
+@media (min-width: 520px) {
+    .catalogo, .grupo-menu .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .campos-dos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 800px) {
+    h1 {
+        font-size: 3.6rem;
+    }
+    .hero {
+        padding: 54px 0;
+    }
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+    .hero-foto img {
+        height: 420px;
+    }
+    .catalogo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .menu-cuerpo {
+        grid-template-columns: 1fr 280px;
+    }
+    .reserva-grid {
+        grid-template-columns: 1fr 300px;
+    }
+    .menu-cuerpo > .categorias {
+        grid-column: 1 / -1;
+    }
+    .menu-cuerpo > .menu-principal {
+        grid-column: 1;
+    }
+    .menu-cuerpo > .lateral {
+        grid-column: 2;
+    }
+    .cantidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 519px) {
+    .barra nav {
+        width: 100%;
+    }
+    .barra nav ul {
+        justify-content: flex-end;
+    }
+    .hero-foto img {
+        height: 300px;
+    }
+    .acciones .boton {
+        flex: 1;
+    }
+    .fase-contenido {
+        padding: 14px;
+    }
+}
+
+@media (min-width: 520px) {
+    .fase-datos .fase-contenido {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    .fase-datos .campo {
+        margin-bottom: 0;
+    }
+    .fase-datos .campo:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 519px) {
+    .fase-acciones {
+        padding: 12px 14px;
+    }
+    .fase-acciones .boton {
+        flex: 1;
+    }
+    .pie-compacto nav {
+        width: 100%;
+    }
+}
+
+/* En pantallas pequeñas, el pedido ocupa menos filas sin reducir los controles. */
+@media (min-width: 360px) and (max-width: 519px) {
+    .cantidades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cantidad {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+    }
+    .cantidad div:last-child {
+        width: 100%;
+    }
+}
