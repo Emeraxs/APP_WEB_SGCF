@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aroma Café: menú y reservas para consumo en el local. Prototipo académico.">
+  <title>{% block titulo %}Aroma Café{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+  <a href="#contenido" class="saltar">Saltar al contenido principal</a>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a href="{% url 'inicio:inicio' %}" class="marca"><img src="{% static 'img/logo.svg' %}" alt="" width="42" height="42"> Aroma Café</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="{% url 'inicio:inicio' %}"{% if pagina == "inicio" %} aria-current="page"{% endif %}>Inicio</a></li>
+          <li><a href="{% url 'productos:menu' %}"{% if pagina == "menu" %} aria-current="page"{% endif %}>Menú</a></li>
+          <li><a href="{% url 'reservas:reservas' %}"{% if pagina == "reservas" %} aria-current="page"{% endif %}>Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-compacto">
+      <a href="{% url 'inicio:inicio' %}" class="pie-marca"><img src="{% static 'img/logo.svg' %}" alt="" width="26" height="26"> Aroma Café</a>
+      <nav aria-label="Enlaces del pie de página">
+        <ul>
+          <li><a href="{% url 'productos:menu' %}">Menú</a></li>
+          <li><a href="{% url 'reservas:reservas' %}">Reservas</a></li>
+          <li><a href="{% url 'reservas:reservas' %}#ayuda">Ayuda</a></li>
+          <li><a href="{% url 'inicio:inicio' %}#atencion">Atención sin celular</a></li>
+          <li><a href="#contenido">Volver al contenido</a></li>
+        </ul>
+      </nav>
+      <span>Lun. a sáb. · 09:00–18:00</span>
+      <span>© 2026 · UTEQ · Prototipo académico</span>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
