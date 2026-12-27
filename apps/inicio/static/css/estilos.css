@@ -1,0 +1,133 @@
+/* 1. Estilos generales y variables */
+* { box-sizing: border-box; }
+:root {
+  --oscuro: #38251c;
+  --marron: #79513b;
+  --caramelo: #c69c72;
+  --crema: #f5ebdd;
+  --blanco: #ffffff;
+  --fuente: Arial, sans-serif;
+  --espacio: 18px;
+}
+body { margin: 0; font-family: var(--fuente); color: var(--oscuro); background: var(--crema); line-height: 1.6; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 14px; }
+h1 { font: bold 2.35rem/1.15 Georgia, serif; }
+h2 { font: bold 1.8rem/1.2 Georgia, serif; }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 14px; }
+a { color: var(--marron); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--marron); outline-offset: 4px; }
+.cabecera :focus-visible, .pie :focus-visible { outline-color: var(--crema); }
+[hidden] { display: none !important; }
+.contenedor { width: 92%; max-width: 1120px; margin: 0 auto; }
+.seccion { padding: 44px 0; }
+.etiqueta { color: var(--marron); font-size: .78rem; letter-spacing: .1em; font-weight: bold; margin-bottom: 10px; }
+.nota { font-size: .9rem; color: var(--marron); }
+.solo-lector, .saltar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.saltar:focus { clip-path: none; width: auto; height: auto; top: 8px; left: 8px; z-index: 2; background: white; padding: 12px; }
+/* 2. Cabecera, navegación y botones */
+.cabecera { background: var(--oscuro); color: var(--blanco); }
+.barra, .marca, nav ul, .acciones, .titulo-seccion, .producto-pie, .fase-acciones, .pie-compacto { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.barra { justify-content: space-between; padding: 14px 0; }
+.marca { gap: 8px; color: white; font: bold 1.35rem Georgia, serif; text-decoration: none; }
+nav ul { list-style: none; padding: 0; margin: 0; gap: 6px 18px; }
+.cabecera nav a { color: white; text-decoration: none; display: block; padding: 10px 2px; border-bottom: 2px solid transparent; }
+.cabecera nav a:hover, .cabecera nav a[aria-current="page"] { border-bottom-color: var(--caramelo); }
+.cabecera nav a[aria-current="page"] { font-weight: bold; }
+.boton { display: inline-block; padding: 12px 20px; min-height: 46px; border: 2px solid var(--marron); border-radius: 8px; background: var(--marron); color: white; font: inherit; font-weight: bold; text-decoration: none; text-align: center; cursor: pointer; }
+.boton:hover { background: var(--oscuro); border-color: var(--oscuro); color: white; }
+.boton-borde { background: transparent; color: var(--oscuro); }
+.boton:disabled { background: #ead8c4; color: var(--oscuro); border-color: #c9ad93; cursor: not-allowed; }
+.acciones { margin: 22px 0 12px; }
+.enlace { font-weight: bold; text-underline-offset: 3px; }
+/* 3. Inicio */
+.hero { padding: 36px 0; }
+.hero-grid, .menu-cuerpo, .reserva-grid, .campos-dos, .cantidades { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; align-items: start; }
+.hero-grid { align-items: center; }
+.hero-texto > p:not(.etiqueta):not(.nota) { font-size: 1.08rem; max-width: 520px; }
+.hero-foto { position: relative; }
+.hero-foto img { width: 100%; height: 300px; object-fit: cover; border-radius: 18px; }
+.foto-nota { position: absolute; bottom: 16px; left: 16px; right: 16px; background: var(--oscuro); color: white; padding: 14px; border-radius: 10px; display: flex; flex-direction: column; }
+.foto-nota span { font-size: .88rem; }
+.titulo-seccion { justify-content: space-between; margin-bottom: 18px; }
+.franja, .cab-pagina { background: #ead8c4; }
+.cab-pagina { padding: 38px 0 30px; }
+.cab-pagina p:last-child { max-width: 660px; }
+/* 4. Catálogo */
+.catalogo { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+.producto, .tarjeta { background: white; border: 1px solid #d8c1aa; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
+.producto { overflow: hidden; display: flex; flex-direction: column; }
+.producto img { width: 100%; height: 200px; object-fit: cover; }
+.producto-info { padding: var(--espacio); display: flex; flex-direction: column; flex: 1; }
+.categoria { font-size: .78rem; color: var(--marron); text-transform: uppercase; letter-spacing: .05em; font-weight: bold; margin-bottom: 6px; }
+.producto-pie { justify-content: space-between; margin-top: auto; }
+.producto-pie strong { font-size: 1.25rem; }
+.producto-pie a { font-size: .88rem; padding: 7px 0; }
+.tarjeta { padding: 22px; }
+.numero, .ruta span { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; color: var(--oscuro); background: var(--caramelo); font-weight: bold; }
+.pasos-inicio .numero { margin-bottom: 16px; }
+.menu-principal, .reserva { min-width: 0; }
+.categorias a { display: block; padding: 9px 17px; border: 1px solid var(--marron); border-radius: 7px; font-weight: bold; text-decoration: none; background: white; }
+.categorias a:hover { background: var(--marron); color: white; }
+.grupo-menu { margin-bottom: 32px; scroll-margin-top: 15px; }
+.lateral .boton { width: 100%; margin-bottom: 14px; }
+.lateral h2 { font-size: 1.45rem; }
+/* 5. Reserva por pasos */
+.ruta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; margin: 18px 0; }
+.ruta li { border-bottom: 4px solid #d8c1aa; font-size: .85rem; font-weight: bold; padding: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--marron); }
+.ruta li[aria-current="step"] { border-color: var(--marron); color: var(--oscuro); }
+.ruta span { width: 25px; height: 25px; }
+.fase { background: white; border: 1px solid #c9ad93; border-radius: 10px; margin: 0 0 16px; padding: 0; min-width: 0; }
+.fase legend { font-weight: bold; padding: 6px 10px; margin-left: 12px; background: var(--crema); border-radius: 6px; }
+.fase-contenido { padding: 14px; }
+.campos-dos { gap: 14px; }
+.campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
+label { font-weight: bold; font-size: .95rem; }
+input, select, textarea { width: 100%; min-width: 0; padding: 11px 12px; min-height: 46px; border: 1px solid var(--marron); border-radius: 6px; font: inherit; color: var(--oscuro); background: white; }
+textarea { resize: vertical; }
+.campo small { color: var(--marron); }
+.cantidades { gap: 10px; }
+.cantidad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 1px solid #d8c1aa; border-radius: 8px; min-width: 0; }
+.cantidad div:first-child { display: flex; flex-direction: column; min-width: 0; }
+.cantidad div:last-child { width: 80px; }
+.cantidad span:not(.solo-lector) { font-size: .85rem; color: var(--marron); }
+.cantidad label { font-size: .8rem; }
+.cantidad input { padding: 8px; }
+.fase-acciones { justify-content: space-between; padding: 12px 14px; border-top: 1px solid #d8c1aa; }
+.total-pedido { margin: 18px 0 0; font-size: 1.1rem; }
+.estado { margin: 12px 0; overflow-wrap: anywhere; }
+dt { font-weight: bold; }
+dd { margin: 0 0 12px; }
+.faq { display: grid; gap: 10px; max-width: 800px; }
+.faq details { background: white; border-radius: 8px; border: 1px solid #c9ad93; padding: 14px 18px; }
+.faq summary { cursor: pointer; font-weight: bold; }
+.faq p { margin: 12px 0 0; }
+/* 6. Pie de página */
+.pie { background: var(--oscuro); color: var(--crema); padding: 12px 0; }
+.pie-compacto { gap: 8px 18px; font-size: .82rem; }
+.pie a { color: var(--crema); text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+.pie .pie-marca { display: flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: bold; text-decoration: none; }
+.pie nav ul { gap: 4px 12px; }
+/* 7. Mobile first */
+@media (min-width: 520px) {
+  .catalogo, .campos-dos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero-foto img { height: 360px; }
+  .fase-contenido { padding: 18px; }
+}
+@media (min-width: 800px) {
+  h1 { font-size: 3.6rem; }
+  .hero { padding: 54px 0; }
+  .hero-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 48px; }
+  .hero-foto img { height: 420px; }
+  .catalogo { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .grupo-menu .catalogo, .cantidades { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .menu-cuerpo { grid-template-columns: minmax(0,1fr) 280px; }
+  .reserva-grid { grid-template-columns: minmax(0,1fr) 300px; }
+  .categorias { grid-column: 1 / -1; }
+}
+
+/* Correcciones de robustez para contenido externo y foco del teclado. */
+#usuarios .tarjeta { min-width: 0; overflow-wrap: anywhere; }
+#respuesta-servidor { margin-bottom: var(--espacio); }
