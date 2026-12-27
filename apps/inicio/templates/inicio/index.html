@@ -1,0 +1,44 @@
+{% extends 'inicio/base.html' %}
+{% load static %}
+{% block titulo %}Inicio | Aroma Café{% endblock %}
+{% block contenido %}
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div class="hero-texto">
+          <p class="etiqueta">CAFETERÍA ARTESANAL</p>
+          <h1>Tu momento,<br> tu taza de café.</h1>
+          <p>Disfruta bebidas, postres y algo delicioso para compartir. Reserva tu mesa antes de visitarnos o ven directamente al local.</p>
+          <div class="acciones"><a href="{% url 'productos:menu' %}" class="boton">Explorar menú</a><a href="{% url 'reservas:reservas' %}" class="boton boton-borde">Reservar mesa</a></div>
+          <p class="nota">Sin entregas a domicilio. Disfruta aquí, a tu ritmo.</p>
+        </div>
+        <div class="hero-foto">
+          <img src="{% static 'img/donas.jpg' %}" alt="Donas con cobertura de chocolate" width="600" height="400">
+          <div class="foto-nota"><strong>Un momento para ti</strong><span>Bebidas y algo dulce para compartir.</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="contenedor seccion">
+      <div class="titulo-seccion"><div><p class="etiqueta">PARA CADA ANTOJO</p><h2>Los favoritos de la casa</h2></div><a href="{% url 'productos:menu' %}" class="enlace">Ver menú completo →</a></div>
+      <div class="catalogo">
+        {% for producto in favoritos %}
+          {% include "productos/tarjeta.html" with elegir=False %}
+        {% endfor %}
+      </div>
+    </section>
+    <section id="atencion" class="franja">
+      <div class="contenedor seccion">
+        <p class="etiqueta">TÚ ELIGES CÓMO VISITARNOS</p>
+        <h2>Una visita, tres formas de disfrutar</h2>
+        <div class="catalogo pasos-inicio">
+          <article class="tarjeta"><span class="numero">1</span><h3>Reserva tu mesa</h3><p>Elige el día, la hora y cuántas personas te acompañan.</p></article>
+          <article class="tarjeta"><span class="numero">2</span><h3>Anticipa tu pedido</h3><p>Selecciona bebidas o alimentos para tu visita.</p></article>
+          <article class="tarjeta"><span class="numero">3</span><h3>Ven directamente</h3><p>No necesitas celular ni reserva previa. Te atenderemos según disponibilidad.</p></article>
+        </div>
+        <div class="acciones"><a href="{% url 'reservas:reservas' %}" class="boton">Planear mi visita</a></div>
+      </div>
+    </section>
+    {% include "usuarios/consulta.html" %}
+  {% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/app.js' %}" defer></script>
+{% endblock %}
