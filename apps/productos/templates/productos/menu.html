@@ -1,0 +1,26 @@
+{% extends 'inicio/base.html' %}
+{% load static %}
+{% block titulo %}Menú | Aroma Café{% endblock %}
+{% block contenido %}
+    <section class="cab-pagina"><div class="contenedor"><p class="etiqueta">NUESTROS PRODUCTOS</p><h1>Algo rico para cada momento.</h1><p>Explora el menú y elige tus favoritos. Puedes solicitarlos anticipadamente al reservar una mesa.</p></div></section>
+    <div class="contenedor seccion menu-cuerpo">
+      <nav class="categorias" aria-label="Categorías del menú"><ul><li><a href="#bebidas">Bebidas</a></li><li><a href="#postres">Postres</a></li><li><a href="#salados">Salados</a></li></ul></nav>
+      <div class="menu-principal">
+        <div class="campo"><label for="buscador">Buscar producto</label><input id="buscador" type="search" placeholder="Ej. Capuchino" disabled><p id="estado-busqueda" class="nota" role="status"></p></div>
+        {% for categoria in categorias %}
+        <section id="{{ categoria.id }}" class="grupo-menu">
+          <h2>{{ categoria.nombre }}</h2>
+          <div class="catalogo">
+            {% for producto in categoria.productos %}
+              {% include "productos/tarjeta.html" with elegir=True %}
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+      <aside class="tarjeta lateral"><p class="etiqueta">PLANEA TU VISITA</p><h2>¿Ya elegiste?</h2><p>En la reserva podrás indicar las cantidades de tus productos favoritos.</p><a href="{% url 'reservas:reservas' %}" class="boton">Ir a reservas</a><p class="nota">Precios de ejemplo. El pedido no se registra en esta versión.</p></aside>
+    </div>
+  {% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/menu.js' %}" defer></script>
+{% endblock %}

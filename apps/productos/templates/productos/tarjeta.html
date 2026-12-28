@@ -1,0 +1,13 @@
+{% load static %}
+<article class="producto">
+  <img src="{% static producto.imagen %}" alt="{{ producto.alt }}" width="600" height="400" loading="lazy">
+  <div class="producto-info">
+    <p class="categoria">{{ producto.categoria }}</p>
+    <h3>{{ producto.nombre }}</h3>
+    <p>{{ producto.descripcion }}</p>
+    <div class="producto-pie">
+      <strong>{{ producto.precio }}</strong>
+      {% if elegir %}<a href="{% url 'reservas:reservas' %}" class="enlace">Elegir en reserva <span class="solo-lector">: {{ producto.nombre }}</span></a>{% endif %}
+    </div>
+  </div>
+</article>

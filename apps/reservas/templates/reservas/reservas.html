@@ -1,0 +1,53 @@
+{% extends 'inicio/base.html' %}
+{% load static %}
+{% block titulo %}Reservas | Aroma Café{% endblock %}
+{% block contenido %}
+    <section class="cab-pagina"><div class="contenedor"><p class="etiqueta">TU PRÓXIMA VISITA</p><h1>Reserva tu mesa.</h1><p>Completa tus datos en tres pasos. El pedido anticipado es opcional.</p></div></section>
+    <div class="contenedor seccion reserva-grid">
+      <section class="reserva">
+        <h2>Solicitud de reserva</h2>
+        <p class="nota">Puedes regresar sin perder los datos mientras permanezcas en la página. Usa datos ficticios. Esta demostración no guarda reservas.</p>
+        <p id="paso-actual" class="nota" role="status">Paso 1 de 3</p>
+        <ol class="ruta" aria-label="Etapas del formulario"><li><span>1</span> Tu visita</li><li><span>2</span> Tu pedido</li><li><span>3</span> Tus datos</li></ol>
+        {% if errores or mensaje %}
+        <div id="respuesta-servidor" class="tarjeta estado" tabindex="-1">
+          {% if errores %}<h3>Revisa los datos</h3><ul>{% for error in errores %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+          {% if mensaje %}<p>{{ mensaje }}</p>{% endif %}
+        </div>
+        {% endif %}
+        <form id="form-reserva" action="{% url 'reservas:reservas' %}" method="{% if es_estatico %}get{% else %}post{% endif %}" data-modo="{% if es_estatico %}estatico{% else %}django{% endif %}" data-paso="{{ paso_inicial }}" class="form-reserva">
+          {% if not es_estatico %}{% csrf_token %}{% endif %}
+          <fieldset class="fase" id="campos-visita">
+            <legend>1. Tu visita</legend>
+            <div class="fase-contenido">
+              <div class="campos-dos">
+                <div class="campo"><label for="fecha">Fecha de visita (obligatorio)</label><input id="fecha" {% if not es_estatico %}name="fecha"{% endif %} value="{{ datos.fecha|default:'' }}" type="date" required></div>
+                <div class="campo"><label for="hora">Hora de llegada (obligatorio)</label><select id="hora" {% if not es_estatico %}name="hora"{% endif %} required><option value="">Elige una hora</option>{% for hora in horas %}<option value="{{ hora }}"{% if datos.hora == hora %} selected{% endif %}>{{ hora }}</option>{% endfor %}</select></div>
+              </div>
+              <div class="campo"><label for="personas">Número de personas (1 a 6)</label><input id="personas" {% if not es_estatico %}name="personas"{% endif %} value="{{ datos.personas|default:'' }}" type="number" min="1" max="6" step="1" required></div>
+            </div>
+            <div class="fase-acciones"><button type="button" class="boton siguiente" disabled>Continuar →</button></div>
+          </fieldset>
+          {% include "pedidos/seleccion.html" %}
+          <fieldset class="fase" id="campos-datos">
+            <legend>3. Tus datos</legend>
+            <div class="fase-contenido campos-dos">
+              <div class="campo"><label for="nombre">Nombre completo (obligatorio)</label><input id="nombre" {% if not es_estatico %}name="nombre"{% endif %} value="{{ datos.nombre|default:'' }}" type="text" minlength="3" maxlength="80" autocomplete="name" required></div>
+              <div class="campo"><label for="telefono">Teléfono (obligatorio)</label><input id="telefono" {% if not es_estatico %}name="telefono"{% endif %} value="{{ datos.telefono|default:'' }}" type="tel" maxlength="10" pattern="[0-9]{10}" autocomplete="tel" aria-describedby="ayuda-tel" required><small id="ayuda-tel">Escribe 10 dígitos sin espacios.</small></div>
+              <div class="campo"><label for="correo">Correo electrónico (obligatorio)</label><input id="correo" {% if not es_estatico %}name="correo"{% endif %} value="{{ datos.correo|default:'' }}" type="email" autocomplete="email" required></div>
+              <div class="campo"><label for="observaciones">Observaciones (opcional)</label><textarea id="observaciones" {% if not es_estatico %}name="observaciones"{% endif %} rows="3" maxlength="200">{{ datos.observaciones|default:'' }}</textarea></div>
+            </div>
+            <div class="fase-acciones"><button type="button" class="boton boton-borde anterior" disabled>← Anterior</button><button type="submit" class="boton" id="comprobar"{% if es_estatico %} disabled{% endif %}>Comprobar datos</button></div>
+          </fieldset>
+        </form>
+        <p id="resultado-reserva" class="estado" role="status"></p>
+        <noscript><p>{% if es_estatico %}Activa JavaScript para utilizar la demostración del formulario.{% else %}Puedes completar los campos y enviarlos sin JavaScript.{% endif %}</p></noscript>
+      </section>
+      <aside class="tarjeta lateral"><p class="etiqueta">ANTES DE RESERVAR</p><h2>Información útil</h2><dl><dt>Modalidad</dt><dd>Consumo en la cafetería.</dd><dt>Pedido anticipado</dt><dd>No es obligatorio.</dd><dt>Pago</dt><dd>En el establecimiento (propuesto).</dd></dl><p class="nota">La disponibilidad y confirmación se implementarán en otra etapa.</p><a href="#ayuda">Ver preguntas frecuentes</a></aside>
+    </div>
+    <section id="ayuda" class="franja"><div class="contenedor seccion"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Puedo venir sin reservar?</summary><p>Sí, según disponibilidad.</p></details><details><summary>¿Tengo que elegir productos?</summary><p>No. El pedido anticipado es opcional.</p></details><details><summary>¿Se guarda mi reserva?</summary><p>No. Esta demostración no guarda reservas. {% if es_estatico %}Los datos se comprueban solo en el navegador.{% else %}Django recibe datos ficticios por POST y los valida sin almacenarlos.{% endif %}</p></details></div></div></section>
+  {% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/pedidos.js' %}" defer></script>
+  <script src="{% static 'js/reservas.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+<fieldset class="fase" id="campos-pedido">
+  <legend>2. Tu pedido (opcional)</legend>
+  <div class="fase-contenido"><p class="nota">Deja en cero las cantidades si prefieres pedir al llegar. Máximo 10 por producto.</p><div class="cantidades">
+    {% for producto in productos %}
+    <div class="cantidad">
+      <div><strong>{{ producto.nombre }}</strong><span>{{ producto.precio }} por unidad</span></div>
+      <div>
+        <label for="cantidad-{{ producto.id }}">Cantidad <span class="solo-lector">de {{ producto.nombre }}</span></label>
+        <input id="cantidad-{{ producto.id }}" class="cantidad-producto" type="number" {% if not es_estatico %}name="cantidad-{{ producto.id }}"{% endif %} value="{{ producto.cantidad }}" min="0" max="10" step="1" data-precio="{{ producto.centavos }}" required>
+      </div>
+    </div>
+    {% endfor %}
+  </div><p class="total-pedido">Total estimado: <strong id="total">$0,00</strong></p></div>
+  <div class="fase-acciones"><button type="button" class="boton boton-borde anterior" disabled>← Anterior</button><button type="button" class="boton siguiente" disabled>Continuar →</button></div>
+</fieldset>
