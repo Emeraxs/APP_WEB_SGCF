@@ -1,49 +1,47 @@
-# Aroma Café — Aplicaciones Web
+# Aroma Café — SGCF | Django modular y Render
 
-Prototipo académico de un sistema de pedidos y reservas para consumo dentro de una cafetería.
+**UTEQ · Aplicaciones Web · Quinto nivel A · Grupo 4**  
+Integrantes: Robyn Willian Amagua Sacon, Erick Jhair Mera Arias y Alex Jose Mora Duarte.  
+Docente: Ing. Mario Andrés Palma Jaramillo.  
+Repositorio oficial: https://github.com/Emeraxs/APP_WEB_SGCF
 
-## Cómo abrirlo
+## 1. Alcance
 
-1. Descomprimir el ZIP completo.
-2. Abrir la carpeta `Aroma_Cafe` desde Visual Studio Code.
-3. Abrir `index.html` con Live Server o con el navegador. Mantener la estructura de carpetas.
+Prototipo académico de consumo en el local: inicio, menú, búsqueda, reserva en tres pasos, pedido anticipado con total y usuarios ficticios de JSONPlaceholder. Unidad I: HTML5/CSS3/JS ES6+, WCAG 2.1 AA y auditorías. Semana 5: Django 5.2, vistas, rutas, plantillas, POST, CSRF y validación del servidor. Render y la carpeta `apps/` son decisiones del equipo. La base de datos comercial, autenticación, pagos y persistencia quedan fuera de esta versión. El servidor recibe los datos ficticios de la reserva por POST, valida y devuelve el total; no guarda reservas.
 
-## Archivos
+## 2. Ejecutar
 
-- `index.html`: presentación, favoritos, modalidades de atención.
-- `menu.html`: catálogo de seis productos, categorías y enlaces a reservas.
-- `reservas.html`: datos de visita, pedido anticipado opcional y datos de contacto.
-- `css/estilos.css`: hoja de estilos externa compartida, organizada por secciones.
-- `img/`: fotografías de ejemplo tomadas del ZIP UniBite proporcionado por el equipo; ilustración y logotipo SVG de ejemplo.
+En VS Code, abre la carpeta que contiene `manage.py`. Terminal en Windows (PowerShell):
 
-## Alcance y accesibilidad
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py test apps
+.\.venv\Scripts\python.exe manage.py runserver
+```
 
-HTML5 y CSS3 únicamente. Se emplean etiquetas semánticas, Grid, Flexbox, variables CSS, media queries, enlaces internos, etiquetas de formulario, validación nativa y foco visible. La reserva mantiene una sola fase visible con `:target` y el selector de hermanos `~`. Cada grupo de campos se valida de forma nativa con `fieldset`, `:valid` e `:invalid`. Los datos se conservan al avanzar y retroceder dentro de la misma página. El pedido es opcional: las cantidades empiezan en cero. No hay JavaScript ni `:has()`. Las técnicas `:target`, `~` y `fieldset` son complementarias al material revisado y se conservan para cumplir el requisito de fases sin programación.
+Abre http://127.0.0.1:8000/. En CMD puedes seguir las diapositivas: `py -m venv venv`, `venv\Scripts\activate`, `pip install -r requirements.txt`, `python manage.py runserver`. En Linux/macOS utiliza `python3 -m venv .venv` y `.venv/bin/python`. No necesitas PostgreSQL ni migraciones para estas vistas; SQLite solo está configurado como opción futura.
 
-El botón Comprobar datos activa la validación nativa; no registra reservas, no guarda datos ni calcula un total. No se incluyen atributos `name` en los controles para que los datos personales no se envíen en la URL de esta demostración. Los enlaces a reservas no transfieren productos automáticamente. Horarios, precios y nombre comercial son ilustrativos. La disponibilidad, la persistencia, la lógica del pedido, la administración se dejan para una etapa posterior.
+## 3. Apps y archivos para el compañero frontend
 
-## Cambios V2
-- Reserva con tres pantallas consecutivas, sin JavaScript.
-- Tarjeta lateral del menú alineada con Bebidas; las categorías siguen siendo enlaces internos.
-- Footer compacto en las tres páginas, inspirado en el panel interno de UniBite.
+| App | Responsabilidad | Archivos principales |
+|---|---|---|
+| inicio | Inicio, base común, diseño e imágenes | `templates/inicio/`, `static/css/`, `static/img/` |
+| productos | Catálogo y buscador | `catalogo.py`, `templates/productos/`, `static/js/menu.js` |
+| reservas | Formulario, GET/POST, CSRF y validación | `views.py`, `validaciones.py`, `templates/reservas/`, `static/js/reservas.js` |
+| pedidos | Catálogo compartido, cantidades y total | `servicios.py`, `templates/pedidos/`, `static/js/pedidos.js` |
+| usuarios | API pública ficticia | `servicios.py`, `templates/usuarios/`, `static/js/app.js` |
 
-## Cambios V3
-- Encabezado como en el ejercicio Mi cuenta: marca a la izquierda, menú a la derecha, sin botón redundante. No se añade una página Mi cuenta.
-- Campos de cantidades numéricos con min, max y step, como en la semana 2.
-- Se elimina :has() y se simplifica el control de fases.
-- Se conservan los tres apartados, la paleta, las tarjetas, los filtros por enlaces y el footer compacto.
+`config/`: configuración y rutas generales. `manage.py`: comandos Django. `requirements.txt`: dependencias. `render.yaml`: despliegue. Todas las apps están registradas; pedidos y usuarios son componentes integrados, no páginas independientes. No cambiar los nombres de rutas, ids, nombres de campos ni bloques de plantillas sin coordinar con quien mantiene el JS y Python.
 
-## Material de referencia del curso
-- EJERCICIO.zip, mi-cuenta.html e index.html: header, nav, ul/li/a, página activa con aria-current, footer sencillo.
-- HTML y HTML5 para el desarrollo web (semana 2), diapositivas 11, 15–17: semántica, formularios, tipos y validación nativa.
-- CSS para el diseño y la presentación web (semana 3), diapositivas 6–8, 10, 14–19 y 21: hoja externa, selectores, caja, Flexbox, Grid, diseño responsivo y variables.
-- La validación del formulario es local; los datos no tienen name para evitar enviarlos por URL. Es una decisión de esta maqueta, no un ejemplo de envío real.
+## 4. Vista estática
 
-## Cambios V4 — organización del código
+Para generar la vista estática desde la raíz del proyecto, ejecuta `.venv\Scripts\python.exe manage.py exportar_frontend`. La carpeta `dist/` sirve para revisar el frontend; no sustituye una ejecución de Django ni prueba el POST con CSRF. `vista_previa/` es auxiliar y no debe presentarse como evidencia de esa ejecución.
 
-- Indentación de dos espacios en HTML siguiendo el ejemplo `mi-cuenta.html` del curso.
-- Comentarios breves en encabezado, contenido, catálogo, fases y pie de página.
-- Etiquetas sencillas en una sola línea, atributos ordenados y caracteres en UTF-8.
-- CSS con reglas separadas y un bloque duplicado agrupado; se conservan los selectores necesarios para las fases.
-- No se modifica el contenido, los recursos, los enlaces ni la lógica del prototipo.
-- Comparación estática del árbol HTML y las declaraciones CSS respecto de V3. Pendiente comprobar visualmente en navegador y herramientas W3C, WAVE y Lighthouse.
+## 5. Resultados y alcance de la revisión
+
+Consulta [documentacion/resultados.md](documentacion/resultados.md) para el estado de las pruebas y las evidencias. Los resultados sin capturas o registros verificables quedan pendientes. Lighthouse y WAVE no certifican por sí solos la conformidad completa con WCAG 2.1 AA.
+
+El repositorio contiene configuración para GitHub Actions y Render; su presencia no demuestra que una ejecución o despliegue haya tenido éxito. Verifica sus resultados en los servicios correspondientes antes de afirmarlo.
+

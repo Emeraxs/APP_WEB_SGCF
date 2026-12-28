@@ -1,0 +1,38 @@
+Prueba auxiliar Chromium con HTML de vista_previa y recursos locales incorporados; NO Django, API real ni auditorías oficiales.
+Antes: Enter en personas saltaba a Paso 3. Después: avanza a Paso 2.
+OK | index 320px sin desbordamiento
+OK | index 320px imágenes cargadas
+OK | index main/h1 únicos, ids únicos, labels y alt
+OK | menu 320px sin desbordamiento
+OK | menu 320px imágenes cargadas
+OK | menu main/h1 únicos, ids únicos, labels y alt
+OK | reservas 320px sin desbordamiento
+OK | reservas 320px imágenes cargadas
+OK | reservas main/h1 únicos, ids únicos, labels y alt
+OK | index 768px sin desbordamiento
+OK | index 768px imágenes cargadas
+OK | menu 768px sin desbordamiento
+OK | menu 768px imágenes cargadas
+OK | reservas 768px sin desbordamiento
+OK | reservas 768px imágenes cargadas
+OK | index 1280px sin desbordamiento
+OK | index 1280px imágenes cargadas
+OK | menu 1280px sin desbordamiento
+OK | menu 1280px imágenes cargadas
+OK | reservas 1280px sin desbordamiento
+OK | reservas 1280px imágenes cargadas
+OK | Enter avanza al paso 2 sin saltar pedido
+OK | Total $7,25
+OK | Enter avanza al paso 3
+OK | Correo inválido bloqueado
+OK | Reserva simulada, sin registro real
+OK | Búsqueda insensible a mayúsculas y espacios
+OK | Búsqueda sin resultados
+OK | Primer Tab al enlace de salto
+OK | Enter enfoca main
+OK | API simulada: tarjeta y estado
+OK | API simulada: error y botón activo
+OK | API simulada: reintento
+OK | Sin excepciones JS no capturadas
+Sintaxis: compileall Python, node --check en los cuatro scripts y tinycss2 sin errores de nivel superior. No equivalen a validación W3C.
+Bloqueos: pip no encuentra Django en este entorno, DNS externo no disponible, Lighthouse/WAVE no instalados. Sin métricas oficiales. Imágenes de producto siguen siendo temporales.
