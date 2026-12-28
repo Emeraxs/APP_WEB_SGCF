@@ -131,3 +131,6 @@ dd { margin: 0 0 12px; }
 /* Correcciones de robustez para contenido externo y foco del teclado. */
 #usuarios .tarjeta { min-width: 0; overflow-wrap: anywhere; }
 #respuesta-servidor { margin-bottom: var(--espacio); }
+
+/* Foco de dos tonos: visible en fondos claros y oscuros. */
+:focus-visible { outline: 3px solid #38251c; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
