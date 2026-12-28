@@ -1,0 +1,70 @@
+name: Auditoría Lighthouse y pruebas Django
+"on":
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar y comprobar Django
+        run: |
+          python -m pip install -r requirements.txt
+          python manage.py check
+          python manage.py test apps
+          python manage.py collectstatic --noinput
+          python manage.py exportar_frontend
+      - name: Iniciar servidor Django
+        run: |
+          python manage.py runserver 127.0.0.1:8000 --noreload > django.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health/; then exit 0; fi
+            sleep 1
+          done
+          cat django.log
+          exit 1
+      - name: Ejecutar Lighthouse móvil
+        run: |
+          mkdir -p auditoria-ci
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for pagina in inicio menu reservas; do
+            ruta="/$pagina/"
+            if [ "$pagina" = "inicio" ]; then ruta=/; fi
+            npx --yes lighthouse@12 "http://127.0.0.1:8000$ruta" --only-categories=accessibility --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path="./auditoria-ci/$pagina" --quiet
+          done
+      - name: Verificar umbral de 90
+        run: |
+          python - <<'PY2'
+          import json
+          from pathlib import Path
+          archivos = sorted(Path('auditoria-ci').glob('*.json'))
+          assert len(archivos) == 3, 'Faltan informes de Lighthouse'
+          ok = True
+          for archivo in archivos:
+              resultado = json.loads(archivo.read_text())
+              puntos = resultado['categories']['accessibility']['score'] * 100
+              print(archivo.name, puntos)
+              ok = ok and puntos >= 90
+          if not ok:
+              raise SystemExit('Accesibilidad menor de 90; corregir y repetir.')
+          PY2
+      - name: Guardar informes y registro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: |
+            auditoria-ci/
+            django.log
+          if-no-files-found: warn
